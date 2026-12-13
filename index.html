@@ -810,9 +810,9 @@ html[dir="rtl"] .hero-buttons{justify-content:flex-start}
 /* ---------------- CONFIG ---------------- */
 
 const REPO = "h73128149-cpu/nexa-vpn";
-const RELEASE_API = `https://api.github.com/repos/${REPO}/releases/latest`;
+const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=100&page=`;
 const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
-const CACHE_KEY = "nexa_release_cache_v3";
+const CACHE_KEY = "nexa_release_cache_v4";
 const CACHE_DURATION = 5 * 60 * 1000;
 
 const $ = id => document.getElementById(id);
@@ -1072,30 +1072,48 @@ function renderRelease(data){
     return;
   }
 
-  const assets = Array.isArray(data.assets) ? data.assets : [];
+  const latest = data.latest || data;
+  const androidRelease = data.android || null;
+  const windowsRelease = data.windows || null;
 
-  const apk = assets.find(asset=>/\.apk$/i.test(asset.name));
+  const apk = androidRelease ? androidRelease.asset : null;
+  const windows = windowsRelease ? windowsRelease.asset : null;
 
-  const zipFiles = assets.filter(asset=>/\.zip$/i.test(asset.name));
+  const latestVersion = latest.tag_name || latest.name || "Latest";
 
-  const windows =
-    zipFiles.find(asset=>/(windows|win-x64)/i.test(asset.name)) ||
-    (zipFiles.length === 1 ? zipFiles[0] : null);
+  $("versionLabel").textContent = latestVersion;
+  $("releaseTag").textContent = latestVersion;
+  $("releaseDate").textContent =
+    t("releaseDateLabel") + formatDate(latest.published_at);
 
-  const version = data.tag_name || data.name || "Latest";
+  $("releaseNotesVersion").textContent = latestVersion;
 
-  $("versionLabel").textContent = version;
-  $("releaseTag").textContent = version;
-  $("releaseDate").textContent = t("releaseDateLabel") + formatDate(data.published_at);
-  $("releaseNotesVersion").textContent = version;
+  const androidVersion = androidRelease
+    ? (androidRelease.release.tag_name || androidRelease.release.name || "Latest")
+    : "";
 
-  setDownloadButton($("androidButton"),apk,$("androidInfo"),version);
-  setDownloadButton($("windowsButton"),windows,$("windowsInfo"),version);
+  const windowsVersion = windowsRelease
+    ? (windowsRelease.release.tag_name || windowsRelease.release.name || "Latest")
+    : "";
+
+  setDownloadButton(
+    $("androidButton"),
+    apk,
+    $("androidInfo"),
+    androidVersion
+  );
+
+  setDownloadButton(
+    $("windowsButton"),
+    windows,
+    $("windowsInfo"),
+    windowsVersion
+  );
 
   $("releaseStatus").textContent = t("online");
 
-  if(data.body && data.body.trim()){
-    $("releaseNotes").textContent = data.body;
+  if(latest.body && latest.body.trim()){
+    $("releaseNotes").textContent = latest.body;
   }else{
     $("releaseNotes").textContent = t("noNotes");
   }
@@ -1106,7 +1124,6 @@ function renderRelease(data){
     $("downloadStatus").textContent = t("noAsset");
   }
 }
-
 function setReleaseError(message){
   $("releaseStatus").textContent = t("offline");
   $("releaseDate").textContent = message;
@@ -1164,65 +1181,131 @@ async function loadRelease(force=false){
   $("releaseStatus").textContent = t("checking");
 
   const controller = new AbortController();
-  const timeout = setTimeout(()=>controller.abort(),12000);
+  const timeout = setTimeout(()=>controller.abort(),25000);
 
   try{
-    const response = await fetch(RELEASE_API,{
-      method:"GET",
-      headers:{
-        "Accept":"application/vnd.github+json"
-      },
-      cache:"default",
-      signal:controller.signal
-    });
+    let latestRelease = null;
+    let androidResult = null;
+    let windowsResult = null;
 
-    clearTimeout(timeout);
+    // Search newest releases first.
+    // Android APK and Windows ZIP are detected independently.
+    for(let page = 1; page <= 10; page++){
+      const response = await fetch(`${RELEASES_API}${page}`,{
+        method:"GET",
+        headers:{
+          "Accept":"application/vnd.github+json"
+        },
+        cache:"no-store",
+        signal:controller.signal
+      });
 
-    if(response.status === 404){
+      if(response.status === 404){
+        break;
+      }
+
+      if(response.status === 403 || response.status === 429){
+        setReleaseError(t("rateLimit"));
+        return;
+      }
+
+      if(!response.ok){
+        setReleaseError(t("serverError") + " (" + response.status + ")");
+        return;
+      }
+
+      const releases = await response.json();
+
+      if(!Array.isArray(releases)){
+        setReleaseError(t("downloadFailed"));
+        return;
+      }
+
+      if(releases.length === 0){
+        break;
+      }
+
+      if(page === 1){
+        latestRelease = releases[0];
+      }
+
+      for(const release of releases){
+        const assets = Array.isArray(release.assets)
+          ? release.assets
+          : [];
+
+        if(!androidResult){
+          const apk = assets.find(asset =>
+            /\.apk$/i.test(asset.name)
+          );
+
+          if(apk){
+            androidResult = {
+              release: release,
+              asset: apk
+            };
+          }
+        }
+
+        if(!windowsResult){
+          const zipFiles = assets.filter(asset =>
+            /\.zip$/i.test(asset.name)
+          );
+
+          const windowsZip =
+            zipFiles.find(asset =>
+              /(windows|win-x64|win64)/i.test(asset.name)
+            ) ||
+            (zipFiles.length === 1 ? zipFiles[0] : null);
+
+          if(windowsZip){
+            windowsResult = {
+              release: release,
+              asset: windowsZip
+            };
+          }
+        }
+      }
+
+      if(androidResult && windowsResult){
+        break;
+      }
+
+      if(releases.length < 100){
+        break;
+      }
+    }
+
+    if(!latestRelease){
       setReleaseError(t("noRelease"));
       return;
     }
 
-    if(response.status === 403 || response.status === 429){
-      setReleaseError(t("rateLimit"));
-      return;
-    }
+    const result = {
+      assets: [],
+      latest: latestRelease,
+      android: androidResult,
+      windows: windowsResult
+    };
 
-    if(!response.ok){
-      setReleaseError(t("serverError") + " (" + response.status + ")");
-      return;
-    }
-
-    const data = await response.json();
-
-    if(!data || !Array.isArray(data.assets)){
-      setReleaseError(t("downloadFailed"));
-      return;
-    }
-
-    releaseData = data;
-    writeCache(data);
-    renderRelease(data);
+    releaseData = result;
+    writeCache(result);
+    renderRelease(result);
 
   }catch(error){
-    clearTimeout(timeout);
-
     if(error && error.name === "AbortError"){
       setReleaseError(t("networkError"));
     }else{
+      console.error("NEXA release loading error:", error);
       setReleaseError(t("networkError"));
     }
   }finally{
+    clearTimeout(timeout);
     loadingRelease = false;
     $("retryButton").disabled = false;
     $("retryButton").style.opacity = "1";
   }
 }
-
-$("retryButton").addEventListener("click",()=>{
-  loadRelease(true);
-});
-
 /* ---------------- DIRECT DOWNLOAD ---------------- */
 
 /*
