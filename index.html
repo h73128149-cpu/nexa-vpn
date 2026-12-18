@@ -1,1441 +1,312 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070914">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="NEXA — Beyond connection. Beyond limits.">
 <title>NEXA VPN — Beyond Connection</title>
-
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23c8ff3c'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='800' text-anchor='middle' fill='%230a0a0b' font-family='sans-serif'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
-:root{
-  --bg:#070914;
-  --panel:#0d1224;
-  --panel2:#101a31;
-  --cyan:#65eaff;
-  --blue:#6685ff;
-  --purple:#ad75ff;
-  --green:#62f5c2;
-  --text:#f5f7ff;
-  --muted:#929dbb;
-  --line:rgba(160,190,255,.13);
-  --max:1200px;
-}
+:root{--bg:#0a0a0b;--card:#141416;--line:#27272c;--fg:#f4f4ef;--mut:#8d8d96;--lime:#c8ff3c;--pink:#ff4fa3}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:"DM Sans",sans-serif;
-  overflow-x:hidden;
-  line-height:1.6;
-}
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:-2;
-  background:
-    radial-gradient(ellipse at 15% 15%,rgba(54,85,180,.14),transparent 40%),
-    radial-gradient(ellipse at 85% 35%,rgba(120,55,190,.10),transparent 38%),
-    radial-gradient(ellipse at 50% 90%,rgba(35,150,180,.08),transparent 42%);
-}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.65 Vazirmatn,system-ui,sans-serif;overflow-x:clip;min-height:100vh;min-height:100dvh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(60% 40% at 10% 0,rgba(200,255,60,.13),transparent 70%),radial-gradient(50% 40% at 100% 55%,rgba(255,79,163,.10),transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/26px 26px}
 a{color:inherit;text-decoration:none}
-button{font:inherit}
-.container{width:min(var(--max),calc(100% - 44px));margin:auto}
-.gradient{
-  background:linear-gradient(100deg,var(--cyan),var(--blue),var(--purple));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-.section{padding:105px 0}
-.section-head{max-width:680px;margin-bottom:42px}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:9px;
-  color:var(--cyan);font-size:11px;font-weight:800;
-  letter-spacing:2.5px;text-transform:uppercase;
-  margin-bottom:17px;
-}
-.eyebrow::before{
-  content:"";width:22px;height:1px;
-  background:var(--cyan);box-shadow:0 0 12px var(--cyan);
-}
-h2.section-title{
-  font-family:"Space Grotesk",sans-serif;
-  font-size:clamp(34px,5vw,55px);
-  line-height:1.08;letter-spacing:-2px;
-  margin-bottom:17px;
-}
-.section-desc{color:var(--muted);font-size:15px;max-width:570px}
+.w{width:min(1180px,calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));margin:auto}
+.d,h1,h2,.dc h3{font-family:Unbounded,Vazirmatn,sans-serif;letter-spacing:-.03em}
+[dir=rtl] .d,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] .dc h3{letter-spacing:0}
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.nav{height:68px;display:flex;align-items:center;gap:14px}
+.logo{font:800 20px Unbounded,sans-serif;display:flex;align-items:center;gap:10px;margin-inline-end:auto;letter-spacing:.04em}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--lime);color:#0a0a0b;display:grid;place-items:center;font-style:normal;font-size:18px}
+.nav a.l{color:var(--mut);font-size:14px;font-weight:600;padding:8px 10px}
+.nav a.l:hover{color:var(--lime)}
+@media(max-width:760px){.nav a.l{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;font:800 16px Vazirmatn,sans-serif;border:2px solid var(--fg);color:var(--fg);background:none;cursor:pointer;transition:transform .15s,background .2s;-webkit-appearance:none;appearance:none;touch-action:manipulation;text-align:center}
+.btn:active{transform:scale(.97)}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:#0a0a0b}
+.btn.off{opacity:.4;pointer-events:none}
+.btn.sm{min-height:44px;padding:0 18px;font-size:14px;border-radius:12px}
+@media(hover:hover){.btn:hover{background:rgba(255,255,255,.08)}.btn.lime:hover{background:#d8ff6a}}
+.lang{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#141416;color:var(--fg);font:800 13px Vazirmatn;cursor:pointer}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 
-/* Background */
-#stars{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
-.star{
-  position:absolute;width:2px;height:2px;border-radius:50%;
-  background:#b9eaff;opacity:.5;
-  animation:twinkle 4s ease-in-out infinite alternate;
-}
-@keyframes twinkle{from{opacity:.15}to{opacity:.8}}
-#progress{
-  position:fixed;top:0;left:0;height:2px;width:0;
-  z-index:1000;
-  background:linear-gradient(90deg,var(--cyan),var(--purple));
-  box-shadow:0 0 12px var(--cyan);
-}
+/* hero */
+.hero{padding:clamp(40px,8vw,90px) 0 clamp(50px,8vw,100px)}
+.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.kick{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 16px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--lime);margin-bottom:24px}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.3}}
+h1{font-size:clamp(44px,10.5vw,108px);line-height:1;font-weight:800;margin-bottom:24px;overflow-wrap:break-word}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--lime)}
+[dir=rtl] h1{line-height:1.25}
+[dir=rtl] h1 em{color:var(--lime);-webkit-text-stroke:0}
+.sub{color:var(--mut);font-size:clamp(15px,2.2vw,18px);max-width:520px;margin-bottom:30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.meta{margin-top:20px;color:var(--mut);font-size:13px}
+.phone{width:min(290px,76vw);aspect-ratio:9/18.5;margin:auto;border-radius:44px;border:2px solid #2d2d33;background:linear-gradient(160deg,#18181c,#0c0c0e);padding:20px 18px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 40px 120px rgba(200,255,60,.12);transform:rotate(4deg);position:relative}
+.phone::before{content:"";width:70px;height:20px;border-radius:12px;background:#000;margin-bottom:22px}
+.pv{font-size:10px;letter-spacing:.2em;color:var(--mut);font-weight:800}
+.pl{font:800 15px Unbounded,Vazirmatn;margin-top:6px;min-height:24px}
+.pw{width:120px;height:120px;border-radius:50%;margin:auto;border:2px solid #36363d;background:#17171b;color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:.4s;touch-action:manipulation}
+.phone.busy .pw{animation:pu .8s infinite;border-color:var(--lime);color:var(--lime)}
+@keyframes pu{50%{box-shadow:0 0 0 14px rgba(200,255,60,.12)}}
+.phone.on .pw{background:var(--lime);color:#0a0a0b;border-color:var(--lime);box-shadow:0 0 0 10px rgba(200,255,60,.12),0 0 70px rgba(200,255,60,.45)}
+.pt{font:800 26px Unbounded;direction:ltr;margin-bottom:12px}
+.srv{width:100%;display:flex;justify-content:space-between;align-items:center;background:#17171b;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:12px;font-weight:600}
+.srv b{color:var(--lime)}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.cta .btn{flex:1 1 100%}.phone{transform:none}}
 
-/* Navigation */
-header{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(7,9,20,.78);
-  border-bottom:1px solid rgba(255,255,255,.06);
-  backdrop-filter:blur(14px);
-}
-.nav{
-  height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:25px;
-}
-.logo{
-  display:flex;align-items:center;gap:11px;
-  font-family:"Space Grotesk",sans-serif;
-  font-size:23px;font-weight:800;letter-spacing:3px;
-}
-.logo-mark{
-  width:34px;height:34px;border-radius:11px;
-  border:1px solid rgba(101,234,255,.55);
-  display:grid;place-items:center;
-  color:var(--cyan);
-  box-shadow:0 0 20px rgba(101,234,255,.15),inset 0 0 15px rgba(101,234,255,.08);
-}
-.nav-links{display:flex;align-items:center;gap:29px}
-.nav-links a{
-  color:#aab4d0;font-size:13px;font-weight:600;
-  transition:.2s;
-}
-.nav-links a:hover{color:var(--cyan)}
-.nav-actions{display:flex;align-items:center;gap:12px}
-.lang-btn,.menu-btn{
-  border:1px solid var(--line);background:rgba(255,255,255,.04);
-  color:var(--text);border-radius:10px;padding:9px 13px;
-  cursor:pointer;font-size:12px;font-weight:800;
-}
-.menu-btn{display:none;font-size:19px}
+.mq{background:var(--lime);color:#0a0a0b;overflow:hidden;direction:ltr}
+.mq div{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq span{padding:14px 0;font:800 14px Unbounded,sans-serif;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-/* Buttons */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  min-height:49px;padding:0 22px;border-radius:12px;
-  font-size:13px;font-weight:800;letter-spacing:.2px;
-  border:1px solid transparent;cursor:pointer;
-  transition:transform .2s,border-color .2s,background .2s;
-}
-.btn:hover{transform:translateY(-3px)}
-.btn-primary{
-  color:#06101b;
-  background:linear-gradient(105deg,var(--cyan),#83baff);
-  box-shadow:0 8px 30px rgba(101,234,255,.17);
-}
-.btn-secondary{
-  color:var(--text);border-color:var(--line);
-  background:rgba(255,255,255,.035);
-}
-.btn-secondary:hover{border-color:rgba(101,234,255,.5)}
-.btn.disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+section{padding:clamp(60px,9vw,110px) 0}
+.eb{color:var(--lime);font-weight:800;font-size:12px;letter-spacing:.18em;margin-bottom:14px}
+[dir=rtl] .eb{letter-spacing:0}
+h2{font-size:clamp(30px,6vw,60px);line-height:1.08;font-weight:800;margin-bottom:14px}
+[dir=rtl] h2{line-height:1.35}
+.lead{color:var(--mut);max-width:540px;margin-bottom:38px}
 
-/* Hero */
-.hero{
-  min-height:790px;padding:155px 0 100px;
-  display:flex;align-items:center;position:relative;
-}
-.hero-grid{
-  display:grid;grid-template-columns:1.08fr .92fr;
-  align-items:center;gap:45px;
-}
-.hero-copy{position:relative;z-index:2}
-.hero-kicker{
-  display:inline-flex;align-items:center;gap:10px;
-  border:1px solid rgba(101,234,255,.2);
-  background:rgba(101,234,255,.045);
-  border-radius:30px;padding:8px 14px;
-  color:#b5edff;font-size:10px;letter-spacing:2px;font-weight:800;
-  margin-bottom:27px;
-}
-.pulse{
-  width:7px;height:7px;border-radius:50%;
-  background:var(--green);box-shadow:0 0 12px var(--green);
-}
-.hero h1{
-  font-family:"Space Grotesk",sans-serif;
-  font-size:clamp(51px,7vw,87px);
-  line-height:.99;letter-spacing:-5px;
-  font-weight:800;margin-bottom:25px;
-}
-.hero-desc{
-  max-width:500px;color:var(--muted);
-  font-size:16px;line-height:1.9;margin-bottom:31px;
-}
-.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
-.hero-meta{
-  display:flex;flex-wrap:wrap;gap:23px;
-  margin-top:37px;color:#8591b0;font-size:11px;
-}
-.hero-meta span{display:flex;align-items:center;gap:8px}
-.hero-meta i{width:5px;height:5px;border-radius:50%;background:var(--cyan)}
-.hero-visual{
-  height:480px;display:grid;place-items:center;position:relative;
-}
-.orbit{
-  position:absolute;border:1px solid rgba(101,234,255,.15);
-  border-radius:50%;transform:rotate(-25deg);
-}
-.orbit.one{width:390px;height:190px;animation:orbit 22s linear infinite}
-.orbit.two{width:450px;height:245px;transform:rotate(50deg);border-color:rgba(173,117,255,.18);animation:orbit 28s linear infinite reverse}
-.orbit.three{width:330px;height:330px;border-style:dashed;border-color:rgba(102,133,255,.15);animation:spin 40s linear infinite}
-@keyframes orbit{to{transform:rotate(335deg)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.core{
-  width:175px;height:175px;border-radius:50%;
-  position:relative;display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 30%,#23466e,#101a38 48%,#080d20 75%);
-  border:1px solid rgba(101,234,255,.55);
-  box-shadow:0 0 35px rgba(101,234,255,.2),0 0 100px rgba(102,133,255,.16),inset 0 0 35px rgba(101,234,255,.15);
-  animation:coreFloat 5s ease-in-out infinite;
-}
-.core::before,.core::after{
-  content:"";position:absolute;inset:-14px;border-radius:50%;
-  border:1px solid rgba(101,234,255,.22);
-  animation:corePulse 3s ease-out infinite;
-}
-.core::after{animation-delay:1.5s}
-@keyframes corePulse{0%{transform:scale(.88);opacity:.7}100%{transform:scale(1.35);opacity:0}}
-@keyframes coreFloat{50%{transform:translateY(-10px)}}
-.core-inner{
-  font-family:"Space Grotesk",sans-serif;
-  font-size:42px;font-weight:800;letter-spacing:3px;
-  text-shadow:0 0 22px rgba(101,234,255,.6);
-  color:#d9faff;
-}
-.core-caption{
-  position:absolute;bottom:-58px;text-align:center;
-  color:#93a9c8;font-size:10px;letter-spacing:3px;font-weight:800;
-}
-.float-tag{
-  position:absolute;padding:10px 14px;
-  border:1px solid var(--line);border-radius:10px;
-  background:rgba(13,18,36,.88);
-  color:#b9c9e8;font-size:10px;font-weight:700;
-  box-shadow:0 10px 35px rgba(0,0,0,.2);
-}
-.tag-a{top:72px;right:4px}
-.tag-b{bottom:83px;left:0}
-.tag-c{top:50%;left:-12px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bc{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;min-height:210px;position:relative;overflow:hidden;transition:border-color .25s}
+.bc:nth-child(1),.bc:nth-child(4){grid-column:span 3}
+.bc:nth-child(1){background:linear-gradient(150deg,rgba(200,255,60,.14),var(--card) 60%)}
+.bc b{font:800 14px Unbounded;color:var(--lime);display:block;margin-bottom:44px;direction:ltr}
+.bc h3{font-size:20px;margin-bottom:8px;line-height:1.3}
+.bc p{color:var(--mut);font-size:14px}
+@media(hover:hover){.bc:hover{border-color:var(--lime)}}
+@media(max-width:820px){.bento{grid-template-columns:1fr}.bc,.bc:nth-child(n){grid-column:auto;min-height:0}.bc b{margin-bottom:20px}}
 
-/* Trust strip */
-.trust-strip{
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:rgba(255,255,255,.015);
-}
-.trust-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:20px;padding:24px 0;
-}
-.trust-item{
-  display:flex;align-items:center;justify-content:center;gap:11px;
-  color:#aab5d0;font-size:12px;font-weight:700;
-}
-.trust-icon{color:var(--cyan);font-size:17px}
+.rel{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 22px;margin-bottom:14px;font-size:14px}
+.rel b{font:800 18px Unbounded;color:var(--lime);direction:ltr;display:inline-block}
+.rel span{color:var(--mut)}
+.dls{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dc{border:2px solid var(--line);border-radius:28px;padding:30px;background:var(--card);display:flex;flex-direction:column;gap:14px}
+.dc.hl{border-color:var(--lime);background:linear-gradient(160deg,rgba(200,255,60,.1),var(--card) 55%)}
+.dc h3{font-size:clamp(28px,5vw,40px);font-weight:800}
+.dc small{color:var(--mut);font-size:13px;overflow-wrap:anywhere;min-height:20px;direction:ltr;text-align:start}
+.dc .btn{width:100%;margin-top:auto;min-height:64px;font-size:18px}
+.soon{margin-top:14px;border:2px dashed var(--line);border-radius:20px;padding:18px 24px;color:var(--mut);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.dls{grid-template-columns:1fr}.dc{padding:24px}}
+details.n{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:0 22px}
+details summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:800}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:26px;color:var(--lime);transition:transform .25s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+#notes{color:var(--mut);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;padding-bottom:18px;-webkit-overflow-scrolling:touch}
+.fq details{margin-bottom:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:0 22px}
+.fq p{color:var(--mut);font-size:14px;padding-bottom:20px}
 
-/* Features */
-.features-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
-}
-.feature-card{
-  min-height:215px;padding:27px;
-  background:linear-gradient(145deg,rgba(16,26,49,.86),rgba(10,15,30,.8));
-  border:1px solid var(--line);border-radius:17px;
-  position:relative;overflow:hidden;
-  transition:transform .25s,border-color .25s;
-}
-.feature-card::after{
-  content:"";position:absolute;width:150px;height:150px;
-  right:-75px;bottom:-90px;border-radius:50%;
-  background:rgba(101,234,255,.07);filter:blur(12px);
-}
-.feature-card:hover{transform:translateY(-5px);border-color:rgba(101,234,255,.35)}
-.feature-icon{
-  width:43px;height:43px;border-radius:12px;
-  display:grid;place-items:center;margin-bottom:20px;
-  color:var(--cyan);font-size:20px;
-  background:rgba(101,234,255,.08);
-  border:1px solid rgba(101,234,255,.16);
-}
-.feature-card h3{font-size:16px;margin-bottom:9px}
-.feature-card p{color:var(--muted);font-size:13px;line-height:1.8}
-
-/* Download */
-.download-section{
-  background:linear-gradient(180deg,transparent,rgba(20,35,68,.22),transparent);
-}
-.release-panel{
-  border:1px solid rgba(101,234,255,.18);
-  background:linear-gradient(140deg,rgba(15,26,49,.95),rgba(9,14,30,.96));
-  border-radius:22px;padding:28px;margin-bottom:25px;
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
-}
-.release-left{display:flex;align-items:center;gap:17px}
-.release-symbol{
-  width:55px;height:55px;border-radius:15px;
-  display:grid;place-items:center;font-size:24px;color:var(--cyan);
-  background:rgba(101,234,255,.08);border:1px solid rgba(101,234,255,.18);
-}
-.release-label{font-size:11px;color:var(--muted);margin-bottom:4px}
-.release-version{font-size:20px;font-weight:800}
-.release-right{text-align:right}
-.release-date{font-size:12px;color:var(--muted)}
-.release-status{
-  display:inline-flex;align-items:center;gap:7px;
-  color:var(--green);font-size:11px;font-weight:800;margin-top:5px;
-}
-.status-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
-.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.platform-card{
-  background:rgba(13,18,36,.9);border:1px solid var(--line);
-  border-radius:18px;padding:27px;position:relative;overflow:hidden;
-  transition:.25s;
-}
-.platform-card:hover{border-color:rgba(101,234,255,.35);transform:translateY(-4px)}
-.platform-card.featured{border-color:rgba(101,234,255,.35)}
-.platform-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.platform-icon{
-  width:48px;height:48px;border-radius:14px;
-  display:grid;place-items:center;font-size:23px;
-  background:rgba(255,255,255,.05);border:1px solid var(--line);
-}
-.platform-badge{
-  font-size:9px;font-weight:800;letter-spacing:1px;
-  color:var(--cyan);background:rgba(101,234,255,.08);
-  padding:6px 9px;border-radius:20px;
-}
-.platform-card h3{font-size:20px;margin-bottom:7px}
-.platform-card p{font-size:12px;color:var(--muted);min-height:43px;margin-bottom:19px}
-.platform-info{
-  font-size:10px;color:#8794b3;margin-bottom:16px;
-  min-height:15px;overflow-wrap:anywhere;
-}
-.platform-card .btn{width:100%}
-.platform-card .btn.disabled{pointer-events:none}
-.release-notes{
-  margin-top:25px;padding:25px;
-  border:1px solid var(--line);border-radius:17px;
-  background:rgba(13,18,36,.65);
-}
-.notes-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.notes-head h3{font-size:15px}
-.notes-head span{font-size:10px;color:var(--muted)}
-#releaseNotes{font-size:12px;color:#aab5d0;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
-.download-status{
-  margin-top:18px;color:var(--muted);font-size:11px;
-  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
-}
-.retry-btn{
-  background:transparent;border:1px solid var(--line);
-  color:var(--cyan);padding:6px 11px;border-radius:8px;
-  cursor:pointer;font-size:11px;font-weight:700;
-}
-.repo-row{
-  margin-top:20px;display:flex;justify-content:space-between;
-  align-items:center;gap:15px;flex-wrap:wrap;
-  padding:18px 20px;border:1px solid var(--line);
-  border-radius:13px;background:rgba(255,255,255,.018);
-}
-.repo-row span{font-size:12px;color:var(--muted)}
-.repo-row code{color:#b7c8e8;font-size:11px;direction:ltr;unicode-bidi:embed}
-.copy-btn{
-  border:1px solid var(--line);background:rgba(255,255,255,.04);
-  color:var(--text);padding:8px 12px;border-radius:9px;
-  cursor:pointer;font-size:11px;
-}
-
-/* FAQ */
-.faq-wrap{max-width:850px}
-.faq-search{
-  width:100%;padding:15px 17px;margin-bottom:19px;
-  border:1px solid var(--line);border-radius:12px;
-  background:rgba(13,18,36,.8);color:var(--text);
-  outline:none;font:inherit;font-size:13px;
-}
-.faq-search:focus{border-color:rgba(101,234,255,.5)}
-.faq-item{
-  border:1px solid var(--line);border-radius:13px;
-  background:rgba(13,18,36,.6);margin-bottom:10px;overflow:hidden;
-}
-.faq-question{
-  width:100%;padding:19px 21px;background:none;border:0;
-  color:var(--text);display:flex;justify-content:space-between;
-  align-items:center;text-align:left;gap:15px;
-  font-size:13px;font-weight:700;cursor:pointer;
-}
-.faq-question span:last-child{color:var(--cyan);font-size:20px}
-.faq-answer{
-  display:none;padding:0 21px 20px;color:var(--muted);
-  font-size:12px;line-height:1.9;
-}
-.faq-item.active .faq-answer{display:block}
-.faq-item.active .faq-question span:last-child{transform:rotate(45deg)}
-#emptyFaq{display:none;color:var(--muted);padding:20px;font-size:13px}
-
-/* CTA */
-.bottom-cta{
-  padding:75px 30px;text-align:center;
-  border:1px solid rgba(101,234,255,.18);
-  border-radius:23px;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(101,234,255,.12),transparent 60%),
-    rgba(13,18,36,.8);
-}
-.bottom-cta h2{
-  font-family:"Space Grotesk",sans-serif;
-  font-size:clamp(32px,5vw,51px);
-  letter-spacing:-2px;margin-bottom:15px;
-}
-.bottom-cta p{color:var(--muted);font-size:14px;margin-bottom:26px}
-
-/* Footer */
-footer{padding:36px 0;border-top:1px solid var(--line);margin-top:90px}
-.footer-inner{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:20px;flex-wrap:wrap;
-}
-.footer-copy{font-size:11px;color:#7885a4}
-.footer-links{display:flex;gap:20px;flex-wrap:wrap}
-.footer-links a{font-size:11px;color:#9aa7c4}
-.footer-links a:hover{color:var(--cyan)}
-#toast{
-  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
-  opacity:0;pointer-events:none;z-index:200;
-  background:#111c32;border:1px solid rgba(101,234,255,.3);
-  color:#e7faff;padding:12px 18px;border-radius:11px;
-  font-size:12px;transition:.25s;
-}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s}
-.reveal.visible{opacity:1;transform:translateY(0)}
-
-/* RTL */
-html[dir="rtl"] body{font-family:"Vazirmatn",sans-serif}
-html[dir="rtl"] .hero h1,
-html[dir="rtl"] h2.section-title,
-html[dir="rtl"] .bottom-cta h2{font-family:"Vazirmatn",sans-serif;letter-spacing:0;line-height:1.35}
-html[dir="rtl"] .eyebrow{letter-spacing:0}
-html[dir="rtl"] .section-head{text-align:right}
-html[dir="rtl"] .hero-meta{direction:rtl}
-html[dir="rtl"] .release-right{text-align:left}
-html[dir="rtl"] .faq-question{text-align:right}
-html[dir="rtl"] .faq-answer{text-align:right}
-html[dir="rtl"] .footer-inner{direction:rtl}
-html[dir="rtl"] .repo-row{direction:rtl}
-html[dir="rtl"] .repo-row code{direction:ltr}
-html[dir="rtl"] .hero-copy{text-align:right}
-html[dir="rtl"] .hero-buttons{justify-content:flex-start}
-
-/* Responsive */
-@media(max-width:900px){
-  .hero-grid{grid-template-columns:1fr;gap:20px}
-  .hero{padding-top:135px;min-height:auto}
-  .hero-copy{text-align:center}
-  .hero-desc{margin-left:auto;margin-right:auto}
-  .hero-buttons,.hero-meta{justify-content:center}
-  .hero-visual{height:390px}
-  .features-grid{grid-template-columns:repeat(2,1fr)}
-  .trust-grid{grid-template-columns:repeat(2,1fr)}
-  .platform-grid{grid-template-columns:1fr 1fr}
-  .platform-card:last-child{grid-column:1/-1}
-  html[dir="rtl"] .hero-copy{text-align:center}
-  html[dir="rtl"] .hero-buttons{justify-content:center}
-}
-@media(max-width:650px){
-  .container{width:min(100% - 30px,var(--max))}
-  .section{padding:75px 0}
-  .nav{height:66px}
-  .logo{font-size:20px}
-  .nav-links{
-    display:none;position:absolute;top:66px;left:15px;right:15px;
-    background:#0c1327;border:1px solid var(--line);
-    border-radius:14px;padding:18px;
-    flex-direction:column;align-items:stretch;gap:17px;
-  }
-  .nav-links.open{display:flex}
-  .nav-links a{padding:5px}
-  .menu-btn{display:block}
-  .hero{padding:125px 0 65px}
-  .hero h1{font-size:clamp(45px,12vw,66px);letter-spacing:-3px}
-  .hero-desc{font-size:14px}
-  .hero-visual{height:310px;overflow:hidden}
-  .orbit.one{width:280px;height:140px}
-  .orbit.two{width:320px;height:170px}
-  .orbit.three{width:250px;height:250px}
-  .core{width:130px;height:130px}
-  .core-inner{font-size:32px}
-  .float-tag{font-size:9px;padding:7px 9px}
-  .tag-a{right:0;top:40px}
-  .tag-b{left:0;bottom:40px}
-  .tag-c{left:0}
-  .trust-grid{gap:15px;padding:20px 0}
-  .trust-item{font-size:10px;justify-content:flex-start}
-  .features-grid{grid-template-columns:1fr}
-  .feature-card{min-height:180px;padding:23px}
-  .release-panel{padding:19px;align-items:flex-start}
-  .release-symbol{width:45px;height:45px}
-  .release-version{font-size:16px}
-  .release-date{font-size:10px}
-  .platform-grid{grid-template-columns:1fr}
-  .platform-card:last-child{grid-column:auto}
-  .platform-card{padding:22px}
-  .release-notes{padding:19px}
-  .bottom-cta{padding:55px 20px}
-  footer{margin-top:60px}
-  .footer-inner{justify-content:center;text-align:center}
-  .footer-links{justify-content:center}
-  html[dir="rtl"] .section-head{text-align:right}
-  html[dir="rtl"] .release-right{text-align:left}
-}
-@media(max-width:380px){
-  .hero h1{font-size:43px}
-  .hero-buttons .btn{width:100%}
-  .trust-grid{grid-template-columns:1fr 1fr}
-}
-@media(hover:none),(max-width:650px){
-  .feature-card:hover,.platform-card:hover,.btn:hover{transform:none}
-  .reveal{transition:opacity .4s}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    scroll-behavior:auto!important;
-    transition-duration:.01ms!important;
-  }
-  .reveal{opacity:1;transform:none}
-}
+.end{text-align:center;border:2px solid var(--lime);border-radius:32px;padding:clamp(40px,8vw,90px) 20px;background:radial-gradient(60% 80% at 50% 0,rgba(200,255,60,.16),transparent 70%),var(--card)}
+.end h2{margin-bottom:26px}
+footer{padding:30px 0 calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
-
 <body>
-<div id="progress"></div>
-<div id="stars"></div>
+<header><div class="w nav">
+ <a class="logo" href="#top"><i>N</i>NEXA</a>
+ <a class="l" href="#features" data-i="ft">Features</a><a class="l" href="#faq" data-i="fq">FAQ</a>
+ <button class="lang" id="lb" type="button" aria-label="Language">FA</button>
+ <a class="btn lime sm" href="#download" data-i="dl">Download</a>
+</div></header>
 
-<header>
-  <div class="container nav">
-    <a class="logo" href="#home" aria-label="NEXA home">
-      <span class="logo-mark">N</span>NEXA
-    </a>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#features" data-i18n="navFeatures">Features</a>
-      <a href="#download" data-i18n="navDownload">Download</a>
-      <a href="#faq" data-i18n="navFaq">FAQ</a>
-    </nav>
-
-    <div class="nav-actions">
-      <button class="lang-btn" id="langBtn" type="button">FA</button>
-      <a class="btn btn-primary" href="#download" data-i18n="navGet">Get NEXA</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu" type="button">☰</button>
-    </div>
+<main id="top">
+<div class="hero"><div class="w hg">
+ <div>
+  <div class="kick" data-i="kick">NEXT-GEN CONNECTION</div>
+  <h1 data-h="h1">Beyond<br><em>connection.</em></h1>
+  <p class="sub" data-i="sub"></p>
+  <div class="cta">
+   <a href="#" class="btn lime off" data-dl="a">…</a>
+   <a href="#" class="btn off" data-dl="w">…</a>
   </div>
-</header>
+  <div class="meta" data-i="meta">Direct download · No sign-in · iOS soon</div>
+ </div>
+ <div class="phone" id="ph">
+  <div class="pv" data-i="prev">INTERACTIVE PREVIEW</div>
+  <div class="pl" id="pl"></div>
+  <button class="pw" id="pw" type="button" aria-label="Connect preview"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></button>
+  <div class="pt" id="pt">--:--</div>
+  <div class="srv"><span data-i="srv">Auto · Fastest</span><b>●●●○</b></div>
+ </div>
+</div></div>
 
-<main>
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <div class="hero-kicker">
-        <span class="pulse"></span>
-        <span data-i18n="heroKicker">THE NEXT CONNECTION EXPERIENCE</span>
-      </div>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
-      <h1 data-i18n-html="heroTitle">
-        BEYOND<br><span class="gradient">CONNECTION.</span><br>BEYOND LIMITS.
-      </h1>
+<section id="features"><div class="w">
+ <div class="rv"><div class="eb" data-i="fe">WHY NEXA</div>
+ <h2 data-h="ft2">Everything you need.<br>Nothing you don't.</h2>
+ <p class="lead" data-i="fl">A focused interface and a connection experience designed to stay out of your way.</p></div>
+ <div class="bento">
+  <div class="bc rv"><b>01</b><h3 data-i="f1">One-tap connection</h3><p data-i="f1d">Essentials close, complexity out of sight.</p></div>
+  <div class="bc rv"><b>02</b><h3 data-i="f2">Smart server selection</h3><p data-i="f2d">A clean workflow for managing connection configurations.</p></div>
+  <div class="bc rv"><b>03</b><h3 data-i="f3">Connection insight</h3><p data-i="f3d">Important info, visible and clear.</p></div>
+  <div class="bc rv"><b>04</b><h3 data-i="f4">Privacy-minded design</h3><p data-i="f4d">Built around clarity and user control.</p></div>
+  <div class="bc rv"><b>05</b><h3 data-i="f5">Cross-platform</h3><p data-i="f5d">Android and Windows today, more on the way.</p></div>
+  <div class="bc rv"><b>06</b><h3 data-i="f6">Always up to date</h3><p data-i="f6d">The latest build is always right here.</p></div>
+ </div>
+</div></section>
 
-      <p class="hero-desc" data-i18n="heroDesc">
-        A new way to experience your digital world. Simple, powerful and designed around a smoother connection experience.
-      </p>
+<section id="download"><div class="w">
+ <div class="rv"><div class="eb" data-i="de">DOWNLOAD</div>
+ <h2 data-h="d2">Grab your build.</h2>
+ <p class="lead" data-i="dd">Direct download. No sign-in, no detours.</p></div>
+ <div class="rel rv"><span data-i="lr">Latest release</span><b id="ver">—</b><span id="date"></span></div>
+ <div class="dls">
+  <div class="dc rv hl"><h3>Android</h3><small data-info="a"></small><a href="#" class="btn lime off" data-dl="a">…</a></div>
+  <div class="dc rv"><h3>Windows</h3><small data-info="w"></small><a href="#" class="btn off" data-dl="w">…</a></div>
+ </div>
+ <div class="soon rv"><b>iOS</b><span data-i="soon">Coming soon</span></div>
+ <details class="n rv"><summary data-i="rn">Release notes</summary><div id="notes"></div></details>
+</div></section>
 
-      <div class="hero-buttons">
-        <a href="#download" class="btn btn-primary">
-          <span data-i18n="heroButton">GET NEXA</span> <span>↗</span>
-        </a>
-        <a href="#features" class="btn btn-secondary">
-          <span data-i18n="heroExplore">EXPLORE FEATURES</span> <span>↓</span>
-        </a>
-      </div>
+<section id="faq"><div class="w">
+ <div class="rv"><div class="eb" data-i="qe">FAQ</div><h2 data-h="q2">Questions?</h2></div>
+ <div class="fq rv">
+  <details><summary data-i="q1">What is NEXA?</summary><p data-i="a1"></p></details>
+  <details><summary data-i="q2q">How do I install on Windows?</summary><p data-i="a2"></p></details>
+  <details><summary data-i="q3">Why is a download unavailable?</summary><p data-i="a3"></p></details>
+  <details><summary data-i="q4">Do I need a GitHub account?</summary><p data-i="a4"></p></details>
+  <details><summary data-i="q5">Does this site store my connection info?</summary><p data-i="a5"></p></details>
+ </div>
+</div></section>
 
-      <div class="hero-meta">
-        <span><i></i><span data-i18n="heroMeta1">Designed for simplicity</span></span>
-        <span><i></i><span data-i18n="heroMeta2">Multi-platform vision</span></span>
-      </div>
-    </div>
-
-    <div class="hero-visual" aria-hidden="true">
-      <div class="orbit one"></div>
-      <div class="orbit two"></div>
-      <div class="orbit three"></div>
-      <div class="core"><div class="core-inner">NEXA</div></div>
-      <div class="core-caption">BEYOND CONNECTION</div>
-      <div class="float-tag tag-a">✦ <span data-i18n="tagSecure">SMART EXPERIENCE</span></div>
-      <div class="float-tag tag-b">◈ <span data-i18n="tagFast">BUILT FOR SPEED</span></div>
-      <div class="float-tag tag-c">✧ NEXA / CORE</div>
-    </div>
-  </div>
-</section>
-
-<div class="trust-strip">
-  <div class="container trust-grid">
-    <div class="trust-item"><span class="trust-icon">✧</span><span data-i18n="trust1">Clean interface</span></div>
-    <div class="trust-item"><span class="trust-icon">⌁</span><span data-i18n="trust2">Smart tools</span></div>
-    <div class="trust-item"><span class="trust-icon">◈</span><span data-i18n="trust3">Release updates</span></div>
-    <div class="trust-item"><span class="trust-icon">◎</span><span data-i18n="trust4">Multi-platform</span></div>
-  </div>
-</div>
-
-<section class="section" id="features">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow" data-i18n="featuresEyebrow">WHY NEXA</div>
-      <h2 class="section-title" data-i18n-html="featuresTitle">A BETTER WAY TO<br><span class="gradient">STAY CONNECTED.</span></h2>
-      <p class="section-desc" data-i18n="featuresDesc">
-        Thoughtful features, a focused interface and a connection experience designed to stay out of your way.
-      </p>
-    </div>
-
-    <div class="features-grid">
-      <article class="feature-card reveal">
-        <div class="feature-icon">ϟ</div>
-        <h3 data-i18n="feature1Title">One-tap connection</h3>
-        <p data-i18n="feature1Desc">A straightforward experience that keeps the essentials close and the complexity out of sight.</p>
-      </article>
-      <article class="feature-card reveal">
-        <div class="feature-icon">⌖</div>
-        <h3 data-i18n="feature2Title">Smart server selection</h3>
-        <p data-i18n="feature2Desc">A clean workflow for managing available connection configurations.</p>
-      </article>
-      <article class="feature-card reveal">
-        <div class="feature-icon">◉</div>
-        <h3 data-i18n="feature3Title">Connection insight</h3>
-        <p data-i18n="feature3Desc">Keep important connection information visible in a clear and accessible interface.</p>
-      </article>
-      <article class="feature-card reveal">
-        <div class="feature-icon">◇</div>
-        <h3 data-i18n="feature4Title">Privacy-minded design</h3>
-        <p data-i18n="feature4Desc">A product experience designed with a focus on clarity and user control.</p>
-      </article>
-      <article class="feature-card reveal">
-        <div class="feature-icon">▣</div>
-        <h3 data-i18n="feature5Title">Cross-platform vision</h3>
-        <p data-i18n="feature5Desc">A growing experience across supported devices and platforms.</p>
-      </article>
-      <article class="feature-card reveal">
-        <div class="feature-icon">⟳</div>
-        <h3 data-i18n="feature6Title">Release intelligence</h3>
-        <p data-i18n="feature6Desc">Find the latest available builds and release information in one place.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section download-section" id="download">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow" data-i18n="downloadEyebrow">DOWNLOAD CENTER</div>
-      <h2 class="section-title" data-i18n-html="downloadTitle">YOUR NEXT STEP.<br><span class="gradient">YOUR NEXA.</span></h2>
-      <p class="section-desc" data-i18n="downloadDesc">
-        Choose your platform and get the latest available NEXA build.
-      </p>
-    </div>
-
-    <div class="release-panel reveal">
-      <div class="release-left">
-        <div class="release-symbol">✦</div>
-        <div>
-          <div class="release-label" data-i18n="latestRelease">LATEST RELEASE</div>
-          <div class="release-version" id="versionLabel">NEXA —</div>
-          <div class="release-date" id="releaseDate">Checking release information...</div>
-        </div>
-      </div>
-      <div class="release-right">
-        <div class="release-label" data-i18n="releaseChannel">RELEASE CHANNEL</div>
-        <div class="release-version" id="releaseTag">—</div>
-        <div class="release-status"><span class="status-dot"></span><span id="releaseStatus">Checking...</span></div>
-      </div>
-    </div>
-
-    <div class="platform-grid">
-      <article class="platform-card featured reveal">
-        <div class="platform-top">
-          <div class="platform-icon">◉</div>
-          <span class="platform-badge" data-i18n="availableBadge">AVAILABLE</span>
-        </div>
-        <h3>Android</h3>
-        <p data-i18n="androidDesc">Get the NEXA Android application and start exploring.</p>
-        <div class="platform-info" id="androidInfo">Waiting for release...</div>
-        <a href="#" id="androidButton" class="btn btn-primary disabled" aria-disabled="true" data-i18n="checkingButton">Checking...</a>
-      </article>
-
-      <article class="platform-card featured reveal">
-        <div class="platform-top">
-          <div class="platform-icon">▣</div>
-          <span class="platform-badge" data-i18n="availableBadge">AVAILABLE</span>
-        </div>
-        <h3>Windows</h3>
-        <p data-i18n="windowsDesc">Download the Windows desktop application package.</p>
-        <div class="platform-info" id="windowsInfo">Waiting for release...</div>
-        <a href="#" id="windowsButton" class="btn btn-primary disabled" aria-disabled="true" data-i18n="checkingButton">Checking...</a>
-      </article>
-
-      <article class="platform-card reveal">
-        <div class="platform-top">
-          <div class="platform-icon">◇</div>
-          <span class="platform-badge" data-i18n="comingSoon">COMING SOON</span>
-        </div>
-        <h3>iOS</h3>
-        <p data-i18n="iosDesc">The NEXA iOS experience is planned for a future release.</p>
-        <div class="platform-info" data-i18n="iosInfo">Not released yet</div>
-        <a href="javascript:void(0)" class="btn btn-secondary disabled" aria-disabled="true" data-i18n="comingSoon">Coming soon</a>
-      </article>
-    </div>
-
-    <div class="release-notes reveal">
-      <div class="notes-head">
-        <h3 data-i18n="notesTitle">Release notes</h3>
-        <span id="releaseNotesVersion">NEXA / RELEASE</span>
-      </div>
-      <div id="releaseNotes" data-i18n="notesPlaceholder">Release notes will appear here when available.</div>
-    </div>
-
-    <div class="download-status">
-      <span class="status-dot"></span>
-      <span id="downloadStatus" data-i18n="downloadChecking">Checking for the latest downloads...</span>
-      <button class="retry-btn" id="retryButton" type="button" data-i18n="retry">Retry</button>
-    </div>
-
-    <div class="repo-row">
-      <div>
-        <span data-i18n="repoLabel">Project source</span><br>
-        <code>github.com/h73128149-cpu/nexa-vpn</code>
-      </div>
-      <button class="copy-btn" id="copyRepo" type="button" data-i18n="copyRepo">Copy project address</button>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow" data-i18n="faqEyebrow">NEED TO KNOW</div>
-      <h2 class="section-title" data-i18n-html="faqTitle">QUESTIONS?<br><span class="gradient">WE GOT YOU.</span></h2>
-      <p class="section-desc" data-i18n="faqDesc">Quick answers to common questions about NEXA.</p>
-    </div>
-
-    <div class="faq-wrap reveal">
-      <input class="faq-search" id="faqSearch" type="search" placeholder="Search questions..." data-i18n-placeholder="faqSearchPlaceholder">
-
-      <div id="faqList">
-        <div class="faq-item">
-          <button class="faq-question" type="button"><span data-i18n="faqQ1">What is NEXA?</span><span>+</span></button>
-          <div class="faq-answer" data-i18n="faqA1">NEXA is a connection-focused application project designed to provide a clear and accessible user experience across supported platforms.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" type="button"><span data-i18n="faqQ2">Where can I download NEXA?</span><span>+</span></button>
-          <div class="faq-answer" data-i18n="faqA2">Use the download section on this website. Available Android and Windows packages are downloaded directly from their published release files.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" type="button"><span data-i18n="faqQ3">How do I install the Windows version?</span><span>+</span></button>
-          <div class="faq-answer" data-i18n="faqA3">Download the Windows ZIP file, extract its contents into a folder, and run NEXA-VPN.exe. Keep the included runtime files in their original folders.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" type="button"><span data-i18n="faqQ4">Why is a download unavailable?</span><span>+</span></button>
-          <div class="faq-answer" data-i18n="faqA4">A platform download appears when a matching file is attached to a published release. If no file is available, check again later.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" type="button"><span data-i18n="faqQ5">Does downloading require a GitHub account?</span><span>+</span></button>
-          <div class="faq-answer" data-i18n="faqA5">No. Public release files can be downloaded directly without signing in to GitHub.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" type="button"><span data-i18n="faqQ6">Where can I report a problem?</span><span>+</span></button>
-          <div class="faq-answer" data-i18n="faqA6">You can contact the project team through the project's published support channels.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" type="button"><span data-i18n="faqQ7">Does this website store my connection information?</span><span>+</span></button>
-          <div class="faq-answer" data-i18n="faqA7">This website does not need your VPN connection details to provide the download links. Review the application's documentation for its own data practices.</div>
-        </div>
-      </div>
-      <div id="emptyFaq" data-i18n="emptyFaq">No matching questions found.</div>
-    </div>
-  </div>
-</section>
-
-<section class="container">
-  <div class="bottom-cta reveal">
-    <div class="eyebrow" data-i18n="ctaEyebrow">THE FUTURE IS A CLICK AWAY</div>
-    <h2 data-i18n-html="ctaTitle">STEP INTO THE <span class="gradient">NEXA</span> EXPERIENCE.</h2>
-    <p data-i18n="ctaDesc">A new connection experience starts here.</p>
-    <a href="#download" class="btn btn-primary"><span data-i18n="ctaButton">EXPLORE DOWNLOADS</span> ↗</a>
-  </div>
-</section>
+<div class="w" style="padding-bottom:60px"><div class="end rv">
+ <h2 data-h="c2">Ready when you are.</h2>
+ <a class="btn lime" href="#download" data-i="cb">Download now</a>
+</div></div>
 </main>
-
-<footer>
-  <div class="container footer-inner">
-    <a class="logo" href="#home"><span class="logo-mark">N</span>NEXA</a>
-    <div class="footer-copy">© <span id="year"></span> NEXA. <span data-i18n="footerRights">All rights reserved.</span></div>
-    <div class="footer-links">
-      <a href="#features" data-i18n="navFeatures">Features</a>
-      <a href="#download" data-i18n="navDownload">Download</a>
-      <a href="#faq" data-i18n="navFaq">FAQ</a>
-    </div>
-  </div>
-</footer>
-
-<div id="toast" role="status"></div>
+<footer><div class="w"><span>© <span id="yr"></span> NEXA. <span data-i="rt">All rights reserved.</span></span></div></footer>
 
 <script>
 "use strict";
+const REPO="h73128149-cpu/nexa-vpn",API=`https://api.github.com/repos/${REPO}/releases?per_page=100&page=`,KEY="nexa_rel_v5",$=id=>document.getElementById(id);
+const T={en:{ft:"Features",fq:"FAQ",dl:"Download",kick:"NEXT-GEN CONNECTION",h1:'Beyond<br><em>connection.</em>',sub:"One tap. Zero friction. NEXA keeps you connected the way it should feel — fast, clean, effortless.",meta:"Direct download · No sign-in · iOS soon",prev:"INTERACTIVE PREVIEW",srv:"Auto · Fastest",tap:"Tap to connect",busy:"Connecting…",on:"Connected",
+fe:"WHY NEXA",ft2:"Everything you need.<br>Nothing you don't.",fl:"A focused interface and a connection experience designed to stay out of your way.",
+f1:"One-tap connection",f1d:"Essentials close, complexity out of sight.",f2:"Smart server selection",f2d:"A clean workflow for managing connection configurations.",f3:"Connection insight",f3d:"Important info, visible and clear.",f4:"Privacy-minded design",f4d:"Built around clarity and user control.",f5:"Cross-platform",f5d:"Android and Windows today, more on the way.",f6:"Always up to date",f6d:"The latest build is always right here.",
+de:"DOWNLOAD",d2:"Grab your build.",dd:"Direct download. No sign-in, no detours.",lr:"Latest release",soon:"Coming soon",rn:"Release notes",qe:"FAQ",q2:"Questions?",
+q1:"What is NEXA?",a1:"NEXA is a connection-focused app designed to give a clear, accessible experience across supported platforms.",q2q:"How do I install on Windows?",a2:"Download the ZIP, extract it into a folder and run NEXA-VPN.exe. Keep the included runtime files in their original folders.",q3:"Why is a download unavailable?",a3:"A button becomes active when a matching file is attached to a published release. If it isn't, check again later.",q4:"Do I need a GitHub account?",a4:"No. Files download directly without signing in.",q5:"Does this site store my connection info?",a5:"No. The site doesn't need your VPN details to provide downloads.",
+c2:"Ready when you are.",cb:"Download now",rt:"All rights reserved.",pub:"Published: ",none:"No notes provided.",un:"Unavailable",retry:"Retry",fail:"Couldn't load — tap Retry"},
+fa:{ft:"امکانات",fq:"سؤالات",dl:"دانلود",kick:"نسل جدید اتصال",h1:'فراتر از<br><em>اتصال.</em>',sub:"یک لمس. بدون دردسر. نکسا اتصال را همان‌طور که باید باشد می‌کند؛ سریع، ساده و روان.",meta:"دانلود مستقیم · بدون ثبت‌نام · iOS به‌زودی",prev:"پیش‌نمایش تعاملی",srv:"خودکار · سریع‌ترین",tap:"برای اتصال لمس کن",busy:"در حال اتصال…",on:"متصل شد",
+fe:"چرا نکسا؟",ft2:"هرچه لازم داری.<br>نه بیشتر.",fl:"رابط ساده و متمرکز، با تجربه‌ای که سد راهت نمی‌شود.",
+f1:"اتصال با یک لمس",f1d:"امکانات ضروری در دسترس، پیچیدگی پنهان.",f2:"انتخاب هوشمند سرور",f2d:"مدیریت ساده و مرتب پیکربندی‌های اتصال.",f3:"اطلاعات اتصال",f3d:"اطلاعات مهم، واضح و در دسترس.",f4:"طراحی با توجه به حریم خصوصی",f4d:"ساخته‌شده با تمرکز بر شفافیت و کنترل کاربر.",f5:"چندسکویی",f5d:"امروز اندروید و ویندوز، به‌زودی بیشتر.",f6:"همیشه به‌روز",f6d:"آخرین نسخه همیشه همین‌جاست.",
+de:"دانلود",d2:"نسخه‌ات را بگیر.",dd:"دانلود مستقیم. بدون ثبت‌نام، بدون مسیر اضافه.",lr:"آخرین نسخه",soon:"به‌زودی",rn:"توضیحات نسخه",qe:"سؤالات",q2:"سؤالی داری؟",
+q1:"نکسا چیست؟",a1:"نکسا یک برنامه با تمرکز بر تجربه‌ی اتصال است که برای ارائه‌ی محیطی ساده و در دسترس روی پلتفرم‌های پشتیبانی‌شده طراحی شده.",q2q:"نسخه ویندوز را چطور نصب کنم؟",a2:"فایل ZIP را دانلود و در یک پوشه استخراج کن، سپس NEXA-VPN.exe را اجرا کن. فایل‌های همراه برنامه را در پوشه‌های اصلی نگه دار.",q3:"چرا دانلود در دسترس نیست؟",a3:"دکمه وقتی فعال می‌شود که فایل مربوطه در یک نسخه منتشرشده باشد. اگر نبود، بعداً دوباره سر بزن.",q4:"به حساب گیت‌هاب نیاز دارم؟",a4:"خیر. فایل‌ها مستقیم و بدون ورود دانلود می‌شوند.",q5:"سایت اطلاعات اتصال من را ذخیره می‌کند؟",a5:"خیر. سایت برای ارائه‌ی دانلود به اطلاعات VPN تو نیاز ندارد.",
+c2:"هر وقت آماده‌ای، ما آماده‌ایم.",cb:"همین حالا دانلود کن",rt:"تمام حقوق محفوظ است.",pub:"تاریخ انتشار: ",none:"توضیحاتی ثبت نشده.",un:"در دسترس نیست",retry:"تلاش دوباره",fail:"بارگذاری نشد — تلاش دوباره را بزن"}};
+let L="en",D=null,st="load",ps="off",sec=0,ti,tm;
+const t=k=>T[L][k]??T.en[k]??k;
+const nf=()=>new Intl.NumberFormat(L==="fa"?"fa-IR":"en-US",{minimumIntegerDigits:2});
+const mb=b=>b>0?(b/1048576).toFixed(1)+" MB":"";
 
-/* ---------------- CONFIG ---------------- */
-
-const REPO = "h73128149-cpu/nexa-vpn";
-const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=100&page=`;
-const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
-const CACHE_KEY = "nexa_release_cache_v4";
-const CACHE_DURATION = 5 * 60 * 1000;
-
-const $ = id => document.getElementById(id);
-
-let currentLang = "en";
-let releaseData = null;
-let loadingRelease = false;
-let toastTimer = null;
-
-/* ---------------- TRANSLATIONS ---------------- */
-
-const translations = {
-en:{
-  navFeatures:"Features",navDownload:"Download",navFaq:"FAQ",navGet:"Get NEXA",
-  heroKicker:"THE NEXT CONNECTION EXPERIENCE",
-  heroTitle:'BEYOND<br><span class="gradient">CONNECTION.</span><br>BEYOND LIMITS.',
-  heroDesc:"A new way to experience your digital world. Simple, powerful and designed around a smoother connection experience.",
-  heroButton:"GET NEXA",heroExplore:"EXPLORE FEATURES",
-  heroMeta1:"Designed for simplicity",heroMeta2:"Multi-platform vision",
-  tagSecure:"SMART EXPERIENCE",tagFast:"BUILT FOR SPEED",
-  trust1:"Clean interface",trust2:"Smart tools",trust3:"Release updates",trust4:"Multi-platform",
-  featuresEyebrow:"WHY NEXA",
-  featuresTitle:'A BETTER WAY TO<br><span class="gradient">STAY CONNECTED.</span>',
-  featuresDesc:"Thoughtful features, a focused interface and a connection experience designed to stay out of your way.",
-  feature1Title:"One-tap connection",feature1Desc:"A straightforward experience that keeps the essentials close and the complexity out of sight.",
-  feature2Title:"Smart server selection",feature2Desc:"A clean workflow for managing available connection configurations.",
-  feature3Title:"Connection insight",feature3Desc:"Keep important connection information visible in a clear and accessible interface.",
-  feature4Title:"Privacy-minded design",feature4Desc:"A product experience designed with a focus on clarity and user control.",
-  feature5Title:"Cross-platform vision",feature5Desc:"A growing experience across supported devices and platforms.",
-  feature6Title:"Release intelligence",feature6Desc:"Find the latest available builds and release information in one place.",
-  downloadEyebrow:"DOWNLOAD CENTER",
-  downloadTitle:'YOUR NEXT STEP.<br><span class="gradient">YOUR NEXA.</span>',
-  downloadDesc:"Choose your platform and get the latest available NEXA build.",
-  latestRelease:"LATEST RELEASE",releaseChannel:"RELEASE CHANNEL",
-  androidDesc:"Get the NEXA Android application and start exploring.",
-  windowsDesc:"Download the Windows desktop application package.",
-  iosDesc:"The NEXA iOS experience is planned for a future release.",
-  availableBadge:"AVAILABLE",comingSoon:"COMING SOON",iosInfo:"Not released yet",
-  checkingButton:"Checking...",notesTitle:"Release notes",
-  notesPlaceholder:"Release notes will appear here when available.",
-  downloadChecking:"Checking for the latest downloads...",retry:"Retry",
-  repoLabel:"Project source",copyRepo:"Copy project address",
-  faqEyebrow:"NEED TO KNOW",faqTitle:'QUESTIONS?<br><span class="gradient">WE GOT YOU.</span>',
-  faqDesc:"Quick answers to common questions about NEXA.",
-  faqSearchPlaceholder:"Search questions...",
-  faqQ1:"What is NEXA?",faqA1:"NEXA is a connection-focused application project designed to provide a clear and accessible user experience across supported platforms.",
-  faqQ2:"Where can I download NEXA?",faqA2:"Use the download section on this website. Available Android and Windows packages are downloaded directly from their published release files.",
-  faqQ3:"How do I install the Windows version?",faqA3:"Download the Windows ZIP file, extract its contents into a folder, and run NEXA-VPN.exe. Keep the included runtime files in their original folders.",
-  faqQ4:"Why is a download unavailable?",faqA4:"A platform download appears when a matching file is attached to a published release. If no file is available, check again later.",
-  faqQ5:"Does downloading require a GitHub account?",faqA5:"No. Public release files can be downloaded directly without signing in to GitHub.",
-  faqQ6:"Where can I report a problem?",faqA6:"You can contact the project team through the project's published support channels.",
-  faqQ7:"Does this website store my connection information?",faqA7:"This website does not need your VPN connection details to provide the download links. Review the application's documentation for its own data practices.",
-  emptyFaq:"No matching questions found.",
-  ctaEyebrow:"THE FUTURE IS A CLICK AWAY",
-  ctaTitle:'STEP INTO THE <span class="gradient">NEXA</span> EXPERIENCE.',
-  ctaDesc:"A new connection experience starts here.",
-  ctaButton:"EXPLORE DOWNLOADS",footerRights:"All rights reserved.",
-  checking:"Checking...",online:"Release information loaded",
-  offline:"Unable to load release information",
-  noRelease:"No published release was found.",
-  rateLimit:"GitHub API rate limit reached. Try again later.",
-  networkError:"Network error. Check your internet connection and retry.",
-  serverError:"The release service returned an error.",
-  noAsset:"No matching download file was found.",
-  downloadReady:"Direct download available",
-  downloadFailed:"Could not load the download list.",
-  noNotes:"No release notes provided.",
-  retrying:"Checking again...",
-  copied:"Project address copied.",
-  copyFailed:"Could not copy the address.",
-  faqSearch:"Search questions...",
-  downloadLabel:"↓ Download",
-  unavailable:"Not available",
-  releaseDateLabel:"Published: ",
-  unknownDate:"Date unavailable",
-  versionPrefix:"Version "
-},
-fa:{
-  navFeatures:"امکانات",navDownload:"دانلود",navFaq:"سؤالات",navGet:"دریافت نکسا",
-  heroKicker:"نسل جدید تجربه اتصال",
-  heroTitle:'فراتر از<br><span class="gradient">اتصال.</span><br>فراتر از محدودیت.',
-  heroDesc:"راهی تازه برای تجربه دنیای دیجیتال؛ ساده، قدرتمند و با تمرکز بر تجربه‌ای روان‌تر.",
-  heroButton:"دریافت نکسا",heroExplore:"مشاهده امکانات",
-  heroMeta1:"طراحی‌شده برای سادگی",heroMeta2:"چشم‌انداز چندسکویی",
-  tagSecure:"تجربه هوشمند",tagFast:"ساخته‌شده برای سرعت",
-  trust1:"رابط کاربری ساده",trust2:"ابزارهای هوشمند",trust3:"به‌روزرسانی نسخه‌ها",trust4:"چندسکویی",
-  featuresEyebrow:"چرا نکسا؟",
-  featuresTitle:'راهی بهتر برای<br><span class="gradient">اتصال مداوم.</span>',
-  featuresDesc:"امکانات کاربردی، رابط کاربری متمرکز و تجربه‌ای که پیچیدگی را از مسیر شما کنار می‌زند.",
-  feature1Title:"اتصال با یک لمس",feature1Desc:"تجربه‌ای ساده که امکانات ضروری را در دسترس نگه می‌دارد.",
-  feature2Title:"انتخاب هوشمند سرور",feature2Desc:"مدیریت ساده و مرتب تنظیمات و پیکربندی‌های اتصال.",
-  feature3Title:"اطلاعات اتصال",feature3Desc:"اطلاعات مهم اتصال را در محیطی واضح و قابل دسترس ببینید.",
-  feature4Title:"طراحی با توجه به حریم خصوصی",feature4Desc:"تجربه‌ای با تمرکز بر شفافیت و کنترل کاربر.",
-  feature5Title:"چشم‌انداز چندسکویی",feature5Desc:"توسعه تجربه نکسا برای دستگاه‌ها و سیستم‌عامل‌های مختلف.",
-  feature6Title:"اطلاع از نسخه‌های جدید",feature6Desc:"نسخه‌های منتشرشده و اطلاعات به‌روزرسانی را یکجا ببینید.",
-  downloadEyebrow:"مرکز دانلود",
-  downloadTitle:'قدم بعدی شما.<br><span class="gradient">نکسا.</span>',
-  downloadDesc:"سیستم‌عامل خود را انتخاب کنید و آخرین نسخه منتشرشده را دریافت کنید.",
-  latestRelease:"آخرین نسخه منتشرشده",releaseChannel:"کانال انتشار",
-  androidDesc:"نسخه اندروید نکسا را دریافت کنید و شروع کنید.",
-  windowsDesc:"بسته نصب نسخه دسکتاپ ویندوز را دریافت کنید.",
-  iosDesc:"نسخه iOS نکسا برای انتشار در آینده برنامه‌ریزی شده است.",
-  availableBadge:"در دسترس",comingSoon:"به‌زودی",iosInfo:"هنوز منتشر نشده",
-  checkingButton:"در حال بررسی...",notesTitle:"توضیحات نسخه",
-  notesPlaceholder:"توضیحات نسخه پس از دریافت نمایش داده می‌شود.",
-  downloadChecking:"در حال بررسی آخرین فایل‌های دانلود...",
-  retry:"تلاش دوباره",repoLabel:"مخزن پروژه",copyRepo:"کپی آدرس پروژه",
-  faqEyebrow:"پاسخ پرسش‌ها",faqTitle:'سؤالی دارید؟<br><span class="gradient">اینجا پاسخ می‌دهیم.</span>',
-  faqDesc:"پاسخ کوتاه به پرسش‌های رایج درباره نکسا.",
-  faqSearchPlaceholder:"جست‌وجو در سؤالات...",
-  faqQ1:"نکسا چیست؟",faqA1:"نکسا یک پروژه نرم‌افزاری با تمرکز بر تجربه اتصال است که برای ارائه محیطی ساده و قابل دسترس در پلتفرم‌های پشتیبانی‌شده طراحی شده است.",
-  faqQ2:"از کجا می‌توانم نکسا را دانلود کنم؟",faqA2:"از بخش دانلود همین وب‌سایت استفاده کنید. فایل‌های اندروید و ویندوز مستقیماً از فایل‌های نسخه منتشرشده دریافت می‌شوند.",
-  faqQ3:"چطور نسخه ویندوز را نصب کنم؟",faqA3:"فایل ZIP ویندوز را دانلود و در یک پوشه استخراج کنید، سپس NEXA-VPN.exe را اجرا کنید. فایل‌های همراه برنامه را در پوشه‌های اصلی خود نگه دارید.",
-  faqQ4:"چرا دانلود در دسترس نیست؟",faqA4:"دانلود هر پلتفرم زمانی فعال می‌شود که فایل مربوط به آن در یک نسخه منتشرشده قرار گرفته باشد. اگر فایلی موجود نیست، بعداً دوباره بررسی کنید.",
-  faqQ5:"برای دانلود به حساب گیت‌هاب نیاز دارم؟",faqA5:"خیر. فایل‌های عمومی نسخه منتشرشده را می‌توان بدون ورود به حساب گیت‌هاب مستقیماً دانلود کرد.",
-  faqQ6:"مشکل را کجا گزارش کنم؟",faqA6:"می‌توانید از راه‌های پشتیبانی اعلام‌شده پروژه با تیم سازنده ارتباط بگیرید.",
-  faqQ7:"آیا سایت اطلاعات اتصال من را ذخیره می‌کند؟",faqA7:"این وب‌سایت برای ارائه لینک دانلود به اطلاعات اتصال VPN شما نیاز ندارد. برای اطلاع از شیوه مدیریت داده‌ها در خود برنامه، مستندات برنامه را بررسی کنید.",
-  emptyFaq:"سؤالی با این عبارت پیدا نشد.",
-  ctaEyebrow:"آینده فقط یک کلیک فاصله دارد",
-  ctaTitle:'وارد دنیای <span class="gradient">نکسا</span> شوید.',
-  ctaDesc:"تجربه‌ای تازه از اتصال، از همین‌جا شروع می‌شود.",
-  ctaButton:"مشاهده دانلودها",footerRights:"تمام حقوق محفوظ است.",
-  checking:"در حال بررسی...",online:"اطلاعات نسخه دریافت شد",
-  offline:"دریافت اطلاعات نسخه ناموفق بود",
-  noRelease:"هنوز نسخه‌ای منتشر نشده است.",
-  rateLimit:"محدودیت درخواست API گیت‌هاب فعال شده است. بعداً دوباره تلاش کنید.",
-  networkError:"خطای شبکه؛ اتصال اینترنت را بررسی و دوباره تلاش کنید.",
-  serverError:"سرویس دریافت اطلاعات نسخه خطا برگرداند.",
-  noAsset:"فایل دانلود مناسب پیدا نشد.",
-  downloadReady:"دانلود مستقیم آماده است",
-  downloadFailed:"دریافت فهرست دانلودها ناموفق بود.",
-  noNotes:"توضیحاتی برای این نسخه ثبت نشده است.",
-  retrying:"در حال بررسی دوباره...",
-  copied:"آدرس پروژه کپی شد.",
-  copyFailed:"کپی آدرس ناموفق بود.",
-  faqSearch:"جست‌وجو در سؤالات...",
-  downloadLabel:"↓ دانلود",
-  unavailable:"در دسترس نیست",
-  releaseDateLabel:"تاریخ انتشار: ",
-  unknownDate:"تاریخ مشخص نیست",
-  versionPrefix:"نسخه "
+function lang(l){
+ L=l;document.documentElement.lang=l;document.documentElement.dir=l==="fa"?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll("[data-h]").forEach(e=>e.innerHTML=t(e.dataset.h));
+ $("lb").textContent=l==="en"?"FA":"EN";
+ try{localStorage.setItem("nx-l",l)}catch(e){}
+ paint();render();
 }
+$("lb").onclick=()=>lang(L==="en"?"fa":"en");
+
+/* phone preview */
+function paint(){
+ const p=$("ph");p.classList.toggle("on",ps==="on");p.classList.toggle("busy",ps==="busy");
+ $("pl").textContent=ps==="off"?t("tap"):ps==="busy"?t("busy"):t("on");
+ $("pt").textContent=ps==="on"?nf().format(sec/60|0)+":"+nf().format(sec%60):"--:--";
+}
+$("pw").onclick=()=>{
+ if(ps==="busy")return;clearInterval(ti);clearTimeout(tm);
+ if(ps==="on"){ps="off";paint();return}
+ ps="busy";paint();
+ tm=setTimeout(()=>{ps="on";sec=0;paint();ti=setInterval(()=>{sec++;paint()},1000);try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}},1300);
 };
 
-function t(key){
-  return translations[currentLang][key] || translations.en[key] || key;
+/* downloads */
+function render(){
+ document.querySelectorAll("[data-dl]").forEach(b=>{
+  const x=D&&D[b.dataset.dl];
+  b.removeAttribute("data-retry");b.removeAttribute("download");b.classList.remove("off");
+  if(x){b.href=x.u;b.setAttribute("download",x.n);b.textContent="↓ "+t("dl")+" "+(b.dataset.dl==="a"?"Android":"Windows")}
+  else{b.href="#";
+   if(st==="load"){b.classList.add("off");b.textContent="…"}
+   else if(st==="err"){b.dataset.retry="1";b.textContent="⟳ "+t("retry")}
+   else{b.classList.add("off");b.textContent=t("un")}}
+ });
+ document.querySelectorAll("[data-info]").forEach(e=>{
+  const x=D&&D[e.dataset.info];
+  e.textContent=x?[x.n,mb(x.s)].filter(Boolean).join(" · "):st==="err"?t("fail"):"";
+ });
+ $("ver").textContent=D?D.tag:"—";
+ $("date").textContent=D&&D.date?t("pub")+new Intl.DateTimeFormat(L==="fa"?"fa-IR":"en-US",{year:"numeric",month:"short",day:"numeric"}).format(new Date(D.date)):"";
+ $("notes").textContent=D?(D.body&&D.body.trim()||t("none")):"";
 }
-
-/* ---------------- LANGUAGE ---------------- */
-
-function setLanguage(lang){
-  currentLang = lang === "fa" ? "fa" : "en";
-
-  document.documentElement.lang = currentLang;
-  document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key = el.dataset.i18n;
-    if(translations[currentLang][key] !== undefined){
-      el.textContent = translations[currentLang][key];
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-html]").forEach(el=>{
-    const key = el.dataset.i18nHtml;
-    if(translations[currentLang][key] !== undefined){
-      el.innerHTML = translations[currentLang][key];
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
-    const key = el.dataset.i18nPlaceholder;
-    if(translations[currentLang][key] !== undefined){
-      el.placeholder = translations[currentLang][key];
-    }
-  });
-
-  $("langBtn").textContent = currentLang === "en" ? "FA" : "EN";
-
-  try{
-    localStorage.setItem("nexa-language",currentLang);
-  }catch(e){}
-
-  renderRelease(releaseData);
-  $("faqSearch").dispatchEvent(new Event("input"));
-}
-
-$("langBtn").addEventListener("click",()=>{
-  setLanguage(currentLang === "en" ? "fa" : "en");
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-dl]");if(!b)return;
+ if(b.dataset.retry){e.preventDefault();load(true)}
+ else if(b.classList.contains("off"))e.preventDefault();
 });
-
-try{
-  const savedLanguage = localStorage.getItem("nexa-language");
-  if(savedLanguage === "fa") setLanguage("fa");
-}catch(e){}
-
-/* ---------------- TOAST ---------------- */
-
-function showToast(message){
-  const toast = $("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>toast.classList.remove("show"),2400);
-}
-
-/* ---------------- RELEASE HELPERS ---------------- */
-
-function formatSize(bytes){
-  if(!Number.isFinite(bytes) || bytes <= 0) return "";
-  const mb = bytes / 1024 / 1024;
-  return mb >= 1024
-    ? (mb / 1024).toFixed(2) + " GB"
-    : mb.toFixed(1) + " MB";
-}
-
-function formatDate(value){
-  if(!value) return t("unknownDate");
-  const date = new Date(value);
-  if(Number.isNaN(date.getTime())) return t("unknownDate");
-
-  return new Intl.DateTimeFormat(
-    currentLang === "fa" ? "fa-IR" : "en-US",
-    {year:"numeric",month:"short",day:"numeric"}
-  ).format(date);
-}
-
-function getAssetInfo(asset){
-  const size = formatSize(asset.size);
-  return size ? `${asset.name} · ${size}` : asset.name;
-}
-
-function setDownloadButton(button,asset,infoElement,version){
-  if(asset && asset.browser_download_url){
-    button.href = asset.browser_download_url;
-    button.removeAttribute("aria-disabled");
-    button.classList.remove("disabled");
-    button.textContent = t("downloadLabel");
-    button.setAttribute("download",asset.name);
-    button.title = `${t("versionPrefix")}${version || ""}`;
-
-    infoElement.textContent = getAssetInfo(asset);
-  }else{
-    button.href = "#";
-    button.setAttribute("aria-disabled","true");
-    button.classList.add("disabled");
-    button.removeAttribute("download");
-    button.textContent = t("unavailable");
-    infoElement.textContent = t("noAsset");
+function cache(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+async function load(force){
+ const c=cache();
+ if(!force&&c&&Date.now()-c.t<3e5){D=c.d;st="ok";render();return}
+ st="load";render();
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);
+ try{
+  let latest=null,a=null,w=null;
+  for(let p=1;p<=10;p++){
+   const r=await fetch(API+p,{headers:{Accept:"application/vnd.github+json"},signal:ctl.signal});
+   if(r.status===404)break;
+   if(!r.ok)throw new Error(r.status);
+   const rs=await r.json();
+   if(!Array.isArray(rs)||!rs.length)break;
+   if(p===1)latest=rs[0];
+   for(const rel of rs){
+    const as=rel.assets||[];
+    if(!a){const x=as.find(s=>/\.apk$/i.test(s.name));if(x)a=x}
+    if(!w){const z=as.filter(s=>/\.zip$/i.test(s.name));const x=z.find(s=>/(windows|win-x64|win64)/i.test(s.name))||(z.length===1?z[0]:null);if(x)w=x}
+   }
+   if((a&&w)||rs.length<100)break;
   }
+  if(!latest)throw new Error("none");
+  const f=x=>x&&{u:x.browser_download_url,n:x.name,s:x.size};
+  D={tag:latest.tag_name||latest.name||"Latest",date:latest.published_at,body:latest.body,a:f(a),w:f(w)};
+  try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:D}))}catch(e){}
+  st="ok";
+ }catch(e){
+  const o=cache();
+  if(o){D=o.d;st="ok"}else{D=null;st="err"}
+ }finally{clearTimeout(to)}
+ render();
 }
 
-function renderRelease(data){
-  if(!data){
-    $("androidButton").textContent = t("checking");
-    $("windowsButton").textContent = t("checking");
-    return;
-  }
-
-  const latest = data.latest || data;
-  const androidRelease = data.android || null;
-  const windowsRelease = data.windows || null;
-
-  const apk = androidRelease ? androidRelease.asset : null;
-  const windows = windowsRelease ? windowsRelease.asset : null;
-
-  const latestVersion = latest.tag_name || latest.name || "Latest";
-
-  $("versionLabel").textContent = latestVersion;
-  $("releaseTag").textContent = latestVersion;
-  $("releaseDate").textContent =
-    t("releaseDateLabel") + formatDate(latest.published_at);
-
-  $("releaseNotesVersion").textContent = latestVersion;
-
-  const androidVersion = androidRelease
-    ? (androidRelease.release.tag_name || androidRelease.release.name || "Latest")
-    : "";
-
-  const windowsVersion = windowsRelease
-    ? (windowsRelease.release.tag_name || windowsRelease.release.name || "Latest")
-    : "";
-
-  setDownloadButton(
-    $("androidButton"),
-    apk,
-    $("androidInfo"),
-    androidVersion
-  );
-
-  setDownloadButton(
-    $("windowsButton"),
-    windows,
-    $("windowsInfo"),
-    windowsVersion
-  );
-
-  $("releaseStatus").textContent = t("online");
-
-  if(latest.body && latest.body.trim()){
-    $("releaseNotes").textContent = latest.body;
-  }else{
-    $("releaseNotes").textContent = t("noNotes");
-  }
-
-  if(apk || windows){
-    $("downloadStatus").textContent = t("downloadReady");
-  }else{
-    $("downloadStatus").textContent = t("noAsset");
-  }
-}
-function setReleaseError(message){
-  $("releaseStatus").textContent = t("offline");
-  $("releaseDate").textContent = message;
-  $("releaseTag").textContent = "—";
-  $("releaseNotes").textContent = message;
-  $("downloadStatus").textContent = message;
-
-  setDownloadButton($("androidButton"),null,$("androidInfo"),"");
-  setDownloadButton($("windowsButton"),null,$("windowsInfo"),"");
-}
-
-function readCache(){
-  try{
-    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY));
-    if(
-      cached &&
-      cached.time &&
-      cached.data &&
-      Array.isArray(cached.data.assets) &&
-      Date.now() - cached.time < CACHE_DURATION
-    ){
-      return cached.data;
-    }
-  }catch(e){}
-  return null;
-}
-
-function writeCache(data){
-  try{
-    sessionStorage.setItem(CACHE_KEY,JSON.stringify({
-      time:Date.now(),
-      data
-    }));
-  }catch(e){}
-}
-
-/* ---------------- GITHUB RELEASE API ---------------- */
-
-async function loadRelease(force=false){
-  if(loadingRelease) return;
-
-  if(!force){
-    const cached = readCache();
-    if(cached){
-      releaseData = cached;
-      renderRelease(cached);
-      return;
-    }
-  }
-
-  loadingRelease = true;
-  $("retryButton").disabled = true;
-  $("retryButton").style.opacity = ".5";
-  $("downloadStatus").textContent = t("retrying");
-  $("releaseStatus").textContent = t("checking");
-
-  const controller = new AbortController();
-  const timeout = setTimeout(()=>controller.abort(),25000);
-
-  try{
-    let latestRelease = null;
-    let androidResult = null;
-    let windowsResult = null;
-
-    // Search newest releases first.
-    // Android APK and Windows ZIP are detected independently.
-    for(let page = 1; page <= 10; page++){
-      const response = await fetch(`${RELEASES_API}${page}`,{
-        method:"GET",
-        headers:{
-          "Accept":"application/vnd.github+json"
-        },
-        cache:"no-store",
-        signal:controller.signal
-      });
-
-      if(response.status === 404){
-        break;
-      }
-
-      if(response.status === 403 || response.status === 429){
-        setReleaseError(t("rateLimit"));
-        return;
-      }
-
-      if(!response.ok){
-        setReleaseError(t("serverError") + " (" + response.status + ")");
-        return;
-      }
-
-      const releases = await response.json();
-
-      if(!Array.isArray(releases)){
-        setReleaseError(t("downloadFailed"));
-        return;
-      }
-
-      if(releases.length === 0){
-        break;
-      }
-
-      if(page === 1){
-        latestRelease = releases[0];
-      }
-
-      for(const release of releases){
-        const assets = Array.isArray(release.assets)
-          ? release.assets
-          : [];
-
-        if(!androidResult){
-          const apk = assets.find(asset =>
-            /\.apk$/i.test(asset.name)
-          );
-
-          if(apk){
-            androidResult = {
-              release: release,
-              asset: apk
-            };
-          }
-        }
-
-        if(!windowsResult){
-          const zipFiles = assets.filter(asset =>
-            /\.zip$/i.test(asset.name)
-          );
-
-          const windowsZip =
-            zipFiles.find(asset =>
-              /(windows|win-x64|win64)/i.test(asset.name)
-            ) ||
-            (zipFiles.length === 1 ? zipFiles[0] : null);
-
-          if(windowsZip){
-            windowsResult = {
-              release: release,
-              asset: windowsZip
-            };
-          }
-        }
-      }
-
-      if(androidResult && windowsResult){
-        break;
-      }
-
-      if(releases.length < 100){
-        break;
-      }
-    }
-
-    if(!latestRelease){
-      setReleaseError(t("noRelease"));
-      return;
-    }
-
-    const result = {
-      assets: [],
-      latest: latestRelease,
-      android: androidResult,
-      windows: windowsResult
-    };
-
-    releaseData = result;
-    writeCache(result);
-    renderRelease(result);
-
-  }catch(error){
-    if(error && error.name === "AbortError"){
-      setReleaseError(t("networkError"));
-    }else{
-      console.error("NEXA release loading error:", error);
-      setReleaseError(t("networkError"));
-    }
-  }finally{
-    clearTimeout(timeout);
-    loadingRelease = false;
-    $("retryButton").disabled = false;
-    $("retryButton").style.opacity = "1";
-  }
-}
-/* ---------------- DIRECT DOWNLOAD ---------------- */
-
-/*
-  The buttons use each release asset's browser_download_url.
-  They do not navigate to the GitHub release page.
-  A public GitHub release does not require the visitor to sign in.
-*/
-
-function preventUnavailableDownloads(button){
-  button.addEventListener("click",event=>{
-    if(button.classList.contains("disabled")){
-      event.preventDefault();
-      showToast(t("noAsset"));
-    }
-  });
-}
-
-preventUnavailableDownloads($("androidButton"));
-preventUnavailableDownloads($("windowsButton"));
-
-/* ---------------- FAQ ---------------- */
-
-document.querySelectorAll(".faq-question").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const item = button.closest(".faq-item");
-    item.classList.toggle("active");
-  });
-});
-
-$("faqSearch").addEventListener("input",()=>{
-  const query = $("faqSearch").value.trim().toLocaleLowerCase();
-  let visible = 0;
-
-  document.querySelectorAll(".faq-item").forEach(item=>{
-    const text = item.textContent.toLocaleLowerCase();
-    const matches = text.includes(query);
-    item.style.display = matches ? "" : "none";
-    if(matches) visible++;
-  });
-
-  $("emptyFaq").style.display = visible ? "none" : "block";
-});
-
-/* ---------------- MOBILE MENU ---------------- */
-
-$("menuBtn").addEventListener("click",()=>{
-  $("navLinks").classList.toggle("open");
-});
-
-document.querySelectorAll("#navLinks a").forEach(link=>{
-  link.addEventListener("click",()=>{
-    $("navLinks").classList.remove("open");
-  });
-});
-
-/* ---------------- COPY PROJECT ADDRESS ---------------- */
-
-$("copyRepo").addEventListener("click",async()=>{
-  const address = `https://github.com/${REPO}`;
-
-  try{
-    await navigator.clipboard.writeText(address);
-    showToast(t("copied"));
-  }catch(error){
-    showToast(t("copyFailed"));
-  }
-});
-
-/* ---------------- SCROLL PROGRESS ---------------- */
-
-let scrollScheduled = false;
-
-window.addEventListener("scroll",()=>{
-  if(scrollScheduled) return;
-  scrollScheduled = true;
-
-  requestAnimationFrame(()=>{
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-    $("progress").style.width = percent + "%";
-    scrollScheduled = false;
-  });
-},{passive:true});
-
-/* ---------------- REVEAL ANIMATIONS ---------------- */
-
+/* extras */
+const me=/windows/i.test(navigator.userAgent)?"w":"a";
+document.querySelectorAll("[data-dl]").forEach(b=>{b.classList.toggle("lime",b.dataset.dl===me);const c=b.closest(".dc");if(c)c.classList.toggle("hl",b.dataset.dl===me)});
+const seg=("ONE TAP ✦ FAST ✦ CLEAN ✦ ANDROID ✦ WINDOWS ✦ NEXA ✦ ").repeat(3);
+$("mq").innerHTML=`<span>${seg}</span><span>${seg}</span>`;
+$("yr").textContent=new Date().getFullYear();
 if("IntersectionObserver" in window){
-  const observer = new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },{threshold:.08});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+ document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+}else document.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));
 
-  document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-}else{
-  document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
-}
-
-/* ---------------- STAR FIELD ---------------- */
-
-function createStars(){
-  const container = $("stars");
-  const mobile = window.matchMedia("(max-width:650px)").matches;
-  const count = mobile ? 24 : 70;
-  const fragment = document.createDocumentFragment();
-
-  for(let i=0;i<count;i++){
-    const star = document.createElement("span");
-    star.className = "star";
-    star.style.left = Math.random()*100 + "%";
-    star.style.top = Math.random()*100 + "%";
-    star.style.animationDelay = (Math.random()*4) + "s";
-    star.style.opacity = (Math.random()*.5 + .15).toFixed(2);
-    fragment.appendChild(star);
-  }
-
-  container.appendChild(fragment);
-}
-
-createStars();
-
-/* ---------------- INIT ---------------- */
-
-$("year").textContent = new Date().getFullYear();
-
-loadRelease();
-
+let sv=null;try{sv=localStorage.getItem("nx-l")}catch(e){}
+lang(sv==="fa"||(!sv&&/^fa/i.test(navigator.language||""))?"fa":"en");
+load();
 </script>
 </body>
 </html>
